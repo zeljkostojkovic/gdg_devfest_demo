@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>DevFest in the Cloud 2026 · Visits</title>
+  <style>
+    body   { font-family: system-ui, sans-serif; background: #002732; color: #EFFAF1;
+             display: grid; place-items: center; height: 100vh; margin: 0; text-align: center;
+             font-size: 2rem; }
+    #count { font-size: 12rem; font-weight: 700; color: #CDFDC1; }
+    #error { color: #ff8a80; }
+    a      { color: #CDFDC1; }
+  </style>
+</head>
+<body>
+  <div>
+    <p>This page has been visited</p>
+    <div id="count">…</div>
+    <p>times. Counted by Lambda, stored in DynamoDB.</p>
+    <p id="error"></p>
+    <p><a href="index.html">← Back</a></p>
+  </div>
+  <script>
+    fetch("/api/visits")
+      .then(function (response) {
+        if (!response.ok) { throw new Error("HTTP " + response.status); }
+        return response.json();
+      })
+      .then(function (data) { document.getElementById("count").textContent = data.visits; })
+      .catch(function (error) {
+        document.getElementById("count").textContent = "?";
+        document.getElementById("error").textContent = "The counter API failed: " + error.message;
+      });
+  </script>
+</body>
+</html>
